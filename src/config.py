@@ -22,9 +22,9 @@ FIRST_CUTOFF = 30        # earlier weeks are still "warming up" (households are 
 VALID_CUTOFF = 86   # choose each model's settings here (the models only learn from the earlier snapshots)
 TEST_CUTOFF = 94    # report the final result here, once
 
-# Model used by src/predict.py. Logistic regression and random forest tie on validation and test (their bootstrap
+# Model used by src/predict.py. On the validation week logistic regression and random forest tie (their bootstrap
 # intervals overlap) and their probabilities are equally well calibrated, so we keep the simpler one: its
-# coefficients explain the risk directly. See notebook 02.
+# coefficients explain the risk directly. The test week later confirmed the tie. See notebook 02.
 FINAL_MODEL = "logistic"
 
 TOP_FRACTION = 0.10      # assumed budget: we can send a coupon to 10% of at-risk households

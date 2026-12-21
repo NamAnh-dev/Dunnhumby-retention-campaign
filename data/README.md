@@ -31,6 +31,7 @@ The data-quality checks are in `notebooks/01_eda_sql.ipynb`.
 ## Notes on the data (verify each one in the EDA notebook)
 
 - `transaction_data` grain is one row per product line, not per basket. The same `basket_id` can contain many rows.
-- Rows with zero or negative `quantity` / `sales_value` may exist (voids, returns, coupon-only lines). Decide explicitly how to treat them; do not drop silently.
+- 18,850 rows (0.7%) have `sales_value = 0` (free or fully discounted items) and none is negative. They are kept, and a week counts as a purchase week only when the household's net sales are > 0.
+- Weeks 1 and 102 are incomplete (5 and 6 days of data). Week 1 is before the first snapshot; week 102 is the end of the last label window and the week scored by `src/predict.py`.
 - Demographics cover only part of the households, so using them as features means handling heavy missingness.
 - `day` and `week_no` are relative indexes, not calendar dates. `week_no` is **not** exactly `ceil(day / 7)` (202 of 711 days differ), so weeks are always taken from the data, never computed from `day`.
