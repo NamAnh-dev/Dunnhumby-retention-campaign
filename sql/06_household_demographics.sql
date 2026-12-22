@@ -1,5 +1,6 @@
 -- One row per household (all 2,500), with cleaned demographics.
--- Only ~1/3 of households have demographics, so the LEFT JOIN leaves NULLs: they are handled in the model pipeline.
+-- Only ~1/3 of households have demographics, so the LEFT JOIN leaves NULLs. The final model does not use these
+-- columns; the one experiment that does (notebook 02) fills the NULLs there.
 -- Cleaning done here:
 --   * text ranges -> numbers (income "50-74K" -> 62, household size "5+" -> 5) so the model can use their order
 --   * "Unknown" / "None/Unknown" -> NULL, so a missing value looks the same everywhere
