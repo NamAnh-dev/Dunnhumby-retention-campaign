@@ -1,6 +1,6 @@
 -- Household x week activity: one row per household and week with at least one transaction.
 -- transaction_data has one row per product line, so we aggregate to avoid counting a basket many times.
--- Returns are kept (net_sales can be <= 0); a week only counts as "active" later if net_sales > 0.
+-- Zero-value lines (free items) are kept, so net_sales can be 0; a week only counts as "active" later if net_sales > 0.
 -- Discounts are stored as negative numbers in the raw data, so we flip the sign.
 
 SELECT

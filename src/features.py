@@ -39,7 +39,7 @@ CATEGORICAL_DEMOGRAPHICS = ["age_group", "homeowner"]
 
 
 def active_weeks(weekly: pd.DataFrame) -> pd.DataFrame:
-    """Household-weeks with net sales > 0: a week with only returns is not a purchase."""
+    """Household-weeks with net sales > 0: a week with only free items (or only returns) is not a purchase."""
     return weekly[weekly["net_sales"] > 0]
 
 

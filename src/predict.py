@@ -14,9 +14,18 @@ Output: reports/coupon_list.csv with the TOP_FRACTION households with the highes
 import argparse
 
 import joblib
+import pandas as pd
 
 from src.config import MODEL_PATH, REPORTS_DIR, TOP_FRACTION
 from src.features import FEATURES, build_scoring_table, load_inputs
+
+
+def score_households(weekly: pd.DataFrame, model, cutoff: int) -> pd.DataFrame:
+    """The households at risk at the cutoff week with their churn probability, highest expected sales lost first."""
+    table = build_scoring_table(weekly, cutoff)
+    table["churn_probability"] = model.predict_proba(table[FEATURES])[:, 1]
+    table["expected_sales_lost"] = table["churn_probability"] * table["sales_12w"]
+    return table.sort_values("expected_sales_lost", ascending=False)
 
 
 def main(argv=None):
@@ -28,11 +37,7 @@ def main(argv=None):
     weekly, _ = load_inputs()          # the model does not use demographics
     cutoff = args.cutoff or int(weekly["week_no"].max())
     model = joblib.load(MODEL_PATH)
-
-    table = build_scoring_table(weekly, cutoff)
-    table["churn_probability"] = model.predict_proba(table[FEATURES])[:, 1]
-    table["expected_sales_lost"] = table["churn_probability"] * table["sales_12w"]
-    table = table.sort_values("expected_sales_lost", ascending=False)
+    table = score_households(weekly, model, cutoff)
 
     k = int(len(table) * TOP_FRACTION)
     columns = ["household_key", "churn_probability", "sales_12w", "expected_sales_lost",
